@@ -34,9 +34,9 @@ within 30 days — to the output dir.
 | case | type | DCG score |
 | ---- | ---- | --------- |
 | ex1  | brief example | 1.00 |
-| p01–p03 | quiet | 0.23 / 0.42 / 0.43 |
+| p01–p03 | quiet | 0.30 / 0.41 / 0.49 |
 | p04–p06 | normal | 0.43 / 0.43 / 0.48 |
-| p07–p09 | viral | 0.63 / 0.80 / 0.56 |
+| p07–p09 | viral | 0.57 / 0.80 / 0.56 |
 | p10–p12 | dead (empty list) | 1.00 / 1.00 / 1.00 |
 
 11 of 12 practice cases pass the 0.4 bar (dev estimate 92/100 with ex1).

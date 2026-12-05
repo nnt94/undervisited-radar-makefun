@@ -8,7 +8,7 @@ import { join, basename } from "node:path";
 // --- tuned constants (fitted on the 12 public practice snapshots) ---
 const CAP_G = 0.25; // max sustained log-growth per day
 const CEIL = 6000; // daily-visits ceiling in the 30-day projection
-const LAUNCH_G = 0.5; // slope discount for new launches (<=4 nonzero days)
+const LAUNCH_G = 0.4; // slope discount for new launches (<=4 nonzero days)
 const SPW = 0.4; // staying-power weight (favorites share + session length)
 const MIN_RATIO = 0.8; // min projected gain / needed gain to be picked
 const DEAD_DRIFT = -0.008; // platform drift below this => possibly a dead week
