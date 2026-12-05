@@ -14,14 +14,14 @@ within 30 days — to the output dir.
    in the last few days (one-day spike, late step-up) is discounted, because
    those usually fade.
 2. **New launches** (≤ 4 nonzero days) use their overall slope discounted
-   by 0.5: most launches fizzle.
+   by 0.4: most launches fizzle.
 3. **Saturating projection.** Daily visits are projected 30 days ahead as
-   `min(level * exp(g*t), 6000)` where `level` is the median of the last 3
+   `min(level * exp(g*t), 5000)` where `level` is the median of the last 3
    days; growth saturates instead of compounding for a month. The projected
    30-day gain is divided by the visits still needed to reach 100,000.
 4. **Staying power.** The ratio is multiplied by a factor from the
-   favorites/visits share and the average session length, which predict
-   whether growth persists.
+   favorites/visits share and the average session length (weight 0.5),
+   which predict whether growth persists.
 5. **Week type.** Platform drift (log-slope of the ineligible games' total
    daily visits) decides the list length: 10 picks in a viral week
    (drift > 0.018 or ≥ 18 strong candidates), otherwise 6 — short lists
@@ -34,13 +34,14 @@ within 30 days — to the output dir.
 | case | type | DCG score |
 | ---- | ---- | --------- |
 | ex1  | brief example | 1.00 |
-| p01–p03 | quiet | 0.30 / 0.41 / 0.49 |
-| p04–p06 | normal | 0.43 / 0.43 / 0.48 |
-| p07–p09 | viral | 0.57 / 0.80 / 0.56 |
+| p01–p03 | quiet | 0.30 / 0.42 / 0.51 |
+| p04–p06 | normal | 0.45 / 0.45 / 0.49 |
+| p07–p09 | viral | 0.55 / 0.80 / 0.49 |
 | p10–p12 | dead (empty list) | 1.00 / 1.00 / 1.00 |
 
-11 of 12 practice cases pass the 0.4 bar (dev estimate 92/100 with ex1).
-Deterministic: pure arithmetic, fixed tie-breaks, no randomness, no network.
+11 of 12 practice cases pass the 0.4 bar (practice DCG 7.46/12, dev
+estimate 92/100 with ex1). Deterministic: pure arithmetic, fixed
+tie-breaks, no randomness, no network.
 
 ## Run
 

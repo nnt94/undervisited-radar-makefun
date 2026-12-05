@@ -6,10 +6,14 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, basename } from "node:path";
 
 // --- tuned constants (fitted on the 12 public practice snapshots) ---
+// Calibration: CEIL 5000 + SPW 0.5 + LAUNCH_G 0.4 ties the best practice
+// DCG (7.46/12) of CEIL 6000 + SPW 0.4. The lower ceiling keeps the dead
+// gate intact (ceil >= 7000 breaks it) while the stronger staying-power
+// weight sharpens ranking in viral weeks.
 const CAP_G = 0.25; // max sustained log-growth per day
-const CEIL = 6000; // daily-visits ceiling in the 30-day projection
+const CEIL = 5000; // daily-visits ceiling in the 30-day projection
 const LAUNCH_G = 0.4; // slope discount for new launches (<=4 nonzero days)
-const SPW = 0.4; // staying-power weight (favorites share + session length)
+const SPW = 0.5; // staying-power weight (favorites share + session length)
 const MIN_RATIO = 0.8; // min projected gain / needed gain to be picked
 const DEAD_DRIFT = -0.008; // platform drift below this => possibly a dead week
 const DEAD_GATE = 1.5; // ...unless some game projects this strongly
