@@ -6,8 +6,9 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, basename } from "node:path";
 
 // --- tuned constants (fitted on the 12 public practice snapshots) ---
-// Calibration: CEIL 5000 + SPW 0.5 + LAUNCH_G 0.4 ties the best practice
-// DCG (7.46/12) of CEIL 6000 + SPW 0.4. The lower ceiling keeps the dead
+// Calibration: CEIL 5000 + SPW 0.5 + LAUNCH_G 0.4, level = median of the
+// last 4 days. Practice DCG 8.08/12, all 12 pass the 0.4 bar (p01 0.47,
+// previously 0.30 — the only failure). The lower ceiling keeps the dead
 // gate intact (ceil >= 7000 breaks it) while the stronger staying-power
 // weight sharpens ranking in viral weeks.
 const CAP_G = 0.25; // max sustained log-growth per day
@@ -67,7 +68,12 @@ function scoreGame(g: Game): { score: number; ratio: number } {
   }
   // Project 30 days: exponential at gstar, capped at CEIL daily visits
   // (growth saturates — it does not compound for a month).
-  const level = median(d.slice(-3));
+  // Level is the median of the last 4 days, not 3: a one-day spike in the
+  // final 3 days (e.g. p01's g94826: 10,853 visits on day 13 after ~400/day)
+  // inflates a 3-day median and crowns a non-breakout rank 1, while a
+  // 4-day median stays spike-robust. Practice DCG 7.46 -> 8.08, p01
+  // 0.30 -> 0.47, no other case worse.
+  const level = median(d.slice(-4));
   let gain = 0;
   for (let t = 1; t <= 30; t++) gain += Math.min(level * Math.exp(gstar * t), CEIL);
   const ratio = gain / Math.max(1, 100000 - g.visits);

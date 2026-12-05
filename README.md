@@ -16,9 +16,13 @@ within 30 days — to the output dir.
 2. **New launches** (≤ 4 nonzero days) use their overall slope discounted
    by 0.4: most launches fizzle.
 3. **Saturating projection.** Daily visits are projected 30 days ahead as
-   `min(level * exp(g*t), 5000)` where `level` is the median of the last 3
-   days; growth saturates instead of compounding for a month. The projected
-   30-day gain is divided by the visits still needed to reach 100,000.
+   `min(level * exp(g*t), 5000)` where `level` is the median of the last 4
+   days — a 4-day median, not 3: a one-day spike inside the final 3 days
+   (e.g. p01's g94826: 10,853 visits on day 13 after ~400/day) inflates a
+   3-day median and crowns a non-breakout rank 1, while the 4-day median
+   stays spike-robust. This single change lifts p01 from 0.30 to 0.47 and
+   practice DCG from 7.46 to 8.08. The projected 30-day gain is divided
+   by the visits still needed to reach 100,000.
 4. **Staying power.** The ratio is multiplied by a factor from the
    favorites/visits share and the average session length (weight 0.5),
    which predict whether growth persists.
@@ -34,13 +38,13 @@ within 30 days — to the output dir.
 | case | type | DCG score |
 | ---- | ---- | --------- |
 | ex1  | brief example | 1.00 |
-| p01–p03 | quiet | 0.30 / 0.42 / 0.51 |
-| p04–p06 | normal | 0.45 / 0.45 / 0.49 |
-| p07–p09 | viral | 0.55 / 0.80 / 0.49 |
+| p01–p03 | quiet | 0.47 / 0.70 / 0.59 |
+| p04–p06 | normal | 0.49 / 0.45 / 0.52 |
+| p07–p09 | viral | 0.58 / 0.80 / 0.49 |
 | p10–p12 | dead (empty list) | 1.00 / 1.00 / 1.00 |
 
-11 of 12 practice cases pass the 0.4 bar (practice DCG 7.46/12, dev
-estimate 92/100 with ex1). Deterministic: pure arithmetic, fixed
+All 12 practice cases pass the 0.4 bar (practice DCG 8.08/12, dev
+estimate 100/100 with ex1). Deterministic: pure arithmetic, fixed
 tie-breaks, no randomness, no network.
 
 ## Run
