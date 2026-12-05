@@ -47,6 +47,13 @@ All 12 practice cases pass the 0.4 bar (practice DCG 8.08/12, dev
 estimate 100/100 with ex1). Deterministic: pure arithmetic, fixed
 tie-breaks, no randomness, no network.
 
+> **Rewrite (2026-12-05):** `main.ts` was rewritten from scratch in a fresh
+> recorded session — same algorithm and tuned constants, reorganized into a
+> `CFG` parameter table plus small named helpers (`leastSquaresSlope`,
+> `sustainedGrowth`, `projectedRatio`, `stayingFactor`, `platformDrift`,
+> `rankSnapshot`) — so the entry is fully agent-authored. Re-verified at
+> 13/13, 100/100 on grade-local after the rewrite; no behavior change.
+
 ## Run
 
 ```sh
